@@ -1,12 +1,14 @@
-export async function getWeather(city: string) {
-  const res = await fetch(
-    `https://api.weatherapi.com/v1/forecast.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=${city}&days=7&lang=hu`,
-    { cache: "no-store" }
+const API_KEY = process.env.NEXT_PUBLIC_WEATHER_API_KEY || 'YOUR_API_KEY_HERE';
+
+export const getWeather = async (city: string) => {
+  const response = await fetch(
+    `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${city}&days=7&aqi=no&lang=hu`
   );
-
-  if (!res.ok) {
-    throw new Error("Nem sikerült lekérni az adatokat");
+  
+  if (!response.ok) {
+    throw new Error('Település nem található');
   }
-
-  return res.json();
-}
+  
+  const data = await response.json();
+  return data;
+};
